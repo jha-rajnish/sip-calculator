@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Investment Calculator</title>
+
+    <meta
+      property="og:title"
+      content="Smart SIP Calculator | Visualise Your Wealth Journey"
+    />
+    <meta
+      property="og:description"
+      content="Plan your financial future with our advanced Step-up SIP calculator. View deep analytics, inflation-adjusted returns, and interactive wealth growth charts."
+    />
+    <meta
+      property="og:url"
+      content="https://jha-rajnish.github.io/sip-calculator/"
+    />
+    <meta property="og:type" content="website" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="./icon/favicon.svg"
+    />
+    <link rel="apple-touch-icon" href="./icon/favicon.png" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="bg-anim">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="grid-bg"></div>
+
+    <div class="wrapper">
+      <div class="hero">
+        <div class="hero-badge">SIP Intelligence Platform</div>
+        <h1>Smart Investment<br />Calculator</h1>
+        <p>
+          Visualise your wealth journey with step-up SIP projections &amp; deep
+          analytics
+        </p>
+      </div>
+
+      <div class="inputs-grid">
+        <div class="glass field">
+          <label>Investment Frequency</label>
+          <div class="freq-tabs" id="freqTabs">
+            <button class="freq-tab" data-val="365">Daily</button>
+            <button class="freq-tab" data-val="52">Weekly</button>
+            <button class="freq-tab active" data-val="12">Monthly</button>
+            <button class="freq-tab" data-val="4">Quarterly</button>
+            <button class="freq-tab" data-val="1">Yearly</button>
+          </div>
+        </div>
+        <div class="glass field">
+          <label>Investment Amount (₹)</label>
+          <div class="inp-wrap">
+            <span class="inp-prefix">₹</span>
+            <input
+              class="num-input"
+              type="number"
+              id="amount"
+              value="10000"
+              min="100"
+              max="1000000"
+            />
+          </div>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="amountSlider"
+              min="500"
+              max="1000000"
+              step="500"
+              value="10000"
+            />
+          </div>
+        </div>
+        <div class="glass field">
+          <label>Increment P.A (%)</label>
+          <div class="inp-wrap">
+            <input
+              class="num-input"
+              type="number"
+              id="increment"
+              value="10"
+              min="0"
+              max="100"
+              style="padding-left: 14px"
+            />
+            <span class="inp-suffix">%</span>
+          </div>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="incrSlider"
+              min="0"
+              max="50"
+              step="0.5"
+              value="10"
+            />
+          </div>
+        </div>
+        <div class="glass field">
+          <label>Expected Return P.A (%)</label>
+          <div class="inp-wrap">
+            <input
+              class="num-input"
+              type="number"
+              id="returns"
+              value="12"
+              min="1"
+              max="50"
+              style="padding-left: 14px"
+            />
+            <span class="inp-suffix">%</span>
+          </div>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="retSlider"
+              min="1"
+              max="40"
+              step="0.5"
+              value="12"
+            />
+          </div>
+        </div>
+        <div class="glass field">
+          <label>Time Period (Years)</label>
+          <div class="inp-wrap">
+            <input
+              class="num-input"
+              type="number"
+              id="years"
+              value="20"
+              min="1"
+              max="50"
+              style="padding-left: 14px"
+            />
+            <span class="inp-suffix">yrs</span>
+          </div>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="yrsSlider"
+              min="1"
+              max="50"
+              step="1"
+              value="20"
+            />
+          </div>
+        </div>
+        <div class="glass field">
+          <label>Inflation Rate P.A (%)</label>
+          <div class="inp-wrap">
+            <input
+              class="num-input"
+              type="number"
+              id="inflation"
+              value="0"
+              min="0"
+              max="30"
+              style="padding-left: 14px"
+            />
+            <span class="inp-suffix">%</span>
+          </div>
+          <div class="slider-wrap">
+            <input
+              type="range"
+              id="inflSlider"
+              min="0"
+              max="20"
+              step="0.5"
+              value="0"
+            />
+          </div>
+          <div class="infl-note">Reduces real corpus value</div>
+        </div>
+      </div>
+
+      <button class="calc-btn" id="calcBtn">
+        <span class="shine"></span>Calculate My Wealth ✦
+      </button>
+
+      <div class="results hidden" id="results">
+        <div class="kpi-grid">
+          <div class="kpi kpi-invested">
+            <div class="kpi-glow"></div>
+            <div class="kpi-label">Total Invested</div>
+            <div class="kpi-val" id="kpiInvested">—</div>
+            <div class="kpi-sub">Principal Amount</div>
+          </div>
+          <div class="kpi kpi-returns">
+            <div class="kpi-glow"></div>
+            <div class="kpi-label">Estimated Returns</div>
+            <div class="kpi-val" id="kpiReturns">—</div>
+            <div class="kpi-sub">Wealth Gained</div>
+          </div>
+          <div class="kpi kpi-corpus">
+            <div class="kpi-glow"></div>
+            <div class="kpi-label">Total Corpus</div>
+            <div class="kpi-val" id="kpiCorpus">—</div>
+            <div class="kpi-sub" id="kpiMultiple">—</div>
+          </div>
+          <div class="kpi kpi-xirr">
+            <div class="kpi-glow"></div>
+            <div class="kpi-label">Absolute Return</div>
+            <div class="kpi-val" id="kpiXirr">—</div>
+            <div class="kpi-sub">On Invested Capital</div>
+          </div>
+          <div class="kpi kpi-real" id="kpiRealCard">
+            <div class="kpi-glow"></div>
+            <div class="kpi-label">Real Corpus (Inflation adj.)</div>
+            <div class="kpi-val" id="kpiReal">—</div>
+            <div class="kpi-sub" id="kpiRealSub">After inflation impact</div>
+          </div>
+        </div>
+
+        <div class="glass viz-section" style="margin-bottom: 1.25rem">
+          <div class="viz-header">
+            <div class="viz-title">Wealth Visualisation</div>
+            <div class="chart-tabs" id="chartTabs">
+              <button class="chart-tab active" data-chart="area">Area</button>
+              <button class="chart-tab" data-chart="bar">Stacked Bar</button>
+              <button class="chart-tab" data-chart="line">Growth Lines</button>
+              <button class="chart-tab" data-chart="donut">Donut</button>
+            </div>
+          </div>
+          <div class="axis-ctrl" id="axisCtrl">
+            <label>X-Axis</label>
+            <select class="axis-select" id="xAxisSel">
+              <option value="year">Year</option>
+              <option value="invested">Capital</option>
+            </select>
+            <label style="margin-left: 12px">Y-Axis</label>
+            <select class="axis-select" id="yAxisSel">
+              <option value="corpus">Corpus</option>
+              <option value="returns">Gain</option>
+              <option value="multiple">Growth</option>
+              <option value="invested">Capital</option>
+              <option value="real">Actual</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas
+              id="mainChart"
+              role="img"
+              aria-label="SIP wealth growth chart over time"
+            ></canvas>
+          </div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="glass viz-section">
+            <div class="viz-title" style="margin-bottom: 1rem">
+              Corpus Breakdown
+            </div>
+            <div id="pbBreakdown"></div>
+            <div style="margin-top: 1.5rem; position: relative; height: 220px">
+              <canvas
+                id="donutSmall"
+                role="img"
+                aria-label="Pie chart showing invested vs returns split"
+              ></canvas>
+            </div>
+          </div>
+          <div class="glass viz-section">
+            <div class="viz-title" style="margin-bottom: 1rem">
+              Year-by-Year Table
+            </div>
+            <div class="yearly-table">
+              <table id="yearTable">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Invested</th>
+                    <th>Returns</th>
+                    <th>Corpus</th>
+                  </tr>
+                </thead>
+                <tbody id="yearBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass viz-section" style="margin-top: 1.25rem">
+          <div class="viz-header">
+            <div class="viz-title">SIP Installment Schedule (Step-up View)</div>
+          </div>
+          <div style="position: relative; height: 200px">
+            <canvas
+              id="barChart2"
+              role="img"
+              aria-label="Bar chart showing SIP amount each year with step-up increment"
+            ></canvas>
+          </div>
+        </div>
+      </div>
+
+      <footer>&copy; Rajnish Jha, All Rights Reserved.</footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="./js/script.js"></script>
+  </body>
+</html>
